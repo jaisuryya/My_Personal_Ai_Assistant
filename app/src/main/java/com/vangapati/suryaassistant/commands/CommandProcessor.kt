@@ -2,18 +2,7 @@ package com.vangapati.suryaassistant.commands
 
 class CommandProcessor {
 
-    enum class CommandType {
-        GREETING,
-        OPEN_APP,
-        UNKNOWN
-    }
-
-    data class Command(
-        val type: CommandType,
-        val value: String = ""
-    )
-
-    fun process(text: String): Command {
+    fun process(text: String): ParsedCommand {
 
         val input = text.lowercase().trim()
 
@@ -24,24 +13,27 @@ class CommandProcessor {
                     input == "hey" ||
                     input == "hey surya" ->
 
-                Command(
-                    CommandType.GREETING
+                ParsedCommand(
+                    type = IntentType.GREETING,
+                    value = ""
                 )
 
             input.startsWith("open ") ->
 
-                Command(
-                    CommandType.OPEN_APP,
-                    input.removePrefix("open ").trim()
+                ParsedCommand(
+                    type = IntentType.OPEN_APP,
+                    value = input.removePrefix("open ").trim()
                 )
 
             else ->
 
-                Command(
-                    CommandType.UNKNOWN
+                ParsedCommand(
+                    type = IntentType.UNKNOWN,
+                    value = ""
                 )
 
         }
 
     }
+
 }

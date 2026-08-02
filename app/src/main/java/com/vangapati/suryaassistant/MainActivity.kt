@@ -12,6 +12,7 @@ import androidx.core.content.ContextCompat
 import com.vangapati.suryaassistant.assistant.AssistantBrain
 import com.vangapati.suryaassistant.assistant.HomeScreen
 import com.vangapati.suryaassistant.controller.PhoneController
+import com.vangapati.suryaassistant.manager.AppManager
 import com.vangapati.suryaassistant.ui.theme.SuryaAssistantTheme
 import com.vangapati.suryaassistant.voice.SpeechRecognitionManager
 import com.vangapati.suryaassistant.voice.TextToSpeechManager
@@ -35,14 +36,20 @@ class MainActivity : ComponentActivity() {
                 TextToSpeechManager(this)
             }
 
+            val appManager = remember {
+                AppManager(this).apply {
+                    loadInstalledApps()
+                }
+            }
+
             val phoneController = remember {
-                PhoneController(this)
+                PhoneController(appManager)
             }
 
             val assistantBrain = remember {
                 AssistantBrain(
-                    tts,
-                    phoneController
+                    tts = tts,
+                    phoneController = phoneController
                 )
             }
 

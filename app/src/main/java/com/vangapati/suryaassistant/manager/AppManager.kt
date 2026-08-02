@@ -3,11 +3,7 @@ package com.vangapati.suryaassistant.manager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-
-data class InstalledApp(
-    val appName: String,
-    val packageName: String
-)
+import com.vangapati.suryaassistant.model.InstalledApp
 
 class AppManager(
     private val context: Context
@@ -37,12 +33,10 @@ class AppManager(
                     .toString()
 
                 installedApps.add(
-
                     InstalledApp(
                         appName = appName,
                         packageName = app.packageName
                     )
-
                 )
 
             }
@@ -76,9 +70,12 @@ class AppManager(
 
             intent?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
-            context.startActivity(intent)
-
-            true
+            if (intent != null) {
+                context.startActivity(intent)
+                true
+            } else {
+                false
+            }
 
         } catch (e: Exception) {
 

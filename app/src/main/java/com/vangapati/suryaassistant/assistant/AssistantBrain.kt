@@ -1,6 +1,7 @@
 package com.vangapati.suryaassistant.assistant
 
 import com.vangapati.suryaassistant.commands.CommandProcessor
+import com.vangapati.suryaassistant.commands.IntentType
 import com.vangapati.suryaassistant.controller.PhoneController
 import com.vangapati.suryaassistant.voice.TextToSpeechManager
 
@@ -19,7 +20,7 @@ class AssistantBrain(
 
         when (command.type) {
 
-            CommandProcessor.CommandType.GREETING -> {
+            IntentType.GREETING -> {
 
                 tts.speak(
                     "Hello Jai! How can I help you?"
@@ -27,7 +28,7 @@ class AssistantBrain(
 
             }
 
-            CommandProcessor.CommandType.OPEN_APP -> {
+            IntentType.OPEN_APP -> {
 
                 val appName = command.value.trim()
 
@@ -49,7 +50,7 @@ class AssistantBrain(
 
             }
 
-            CommandProcessor.CommandType.UNKNOWN -> {
+            IntentType.UNKNOWN -> {
 
                 tts.speak(
                     "Sorry Jai. I don't understand that command yet."
